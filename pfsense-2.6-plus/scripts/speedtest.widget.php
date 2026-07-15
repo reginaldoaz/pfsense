@@ -4,13 +4,13 @@
  * speedtest.widget.php
  *
  * Copyright (c) 2020 Alon Noy
- * 
+ *
  * Atualizado pelo: Robson Vaamonde (BoraParaPrática) em: 17/10/2022
  * Adicionado a opção: --secure no comando: speedtest
- * 
+ *
  * Download do arquivo original feito da URL:
  * https://github/jacobdjwilson/pfsense-speedtest-widget/master/speedtest.widget.php
- * 
+ *
  * Licensed under the GPL, Version 3.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -57,8 +57,9 @@ if ($_REQUEST['ajax']) {
 		<td colspan="2" id="speedtest-isp">N/A</td>
 	</tr>
 	<tr>
-		<td>Host</td>
-		<td colspan="2" id="speedtest-host">N/A</td>
+		<td>ID: <span id="speedtest-server-id">N/A</span></td>
+		<td>Host: <span id="speedtest-host">N/A</span></td>
+		<td>Localização: <span id="speedtest-location">N/A</span></td>
 	</tr>
 	<tr>
 		<td colspan="3" id="speedtest-ts" style="font-size: 0.8em;">&nbsp;</td>
@@ -75,7 +76,9 @@ function update_result(results) {
     	$("#speedtest-upload").html((results.upload / 1000000).toFixed(2) + "<small> Mbps</small>");
     	$("#speedtest-upload").html((results.upload / 1000000).toFixed(2) + "<small> Mbps</small>");
     	$("#speedtest-isp").html(results.client.isp);
-    	$("#speedtest-host").html(results.server.name);
+    	$("#speedtest-server-id").html(results.server.id);
+    	$("#speedtest-host").html(results.server.sponsor);
+    	$("#speedtest-location").html(results.server.name);
     } else {
     	$("#speedtest-ts").html("Speedtest failed");
     	$("#speedtest-ping").html("N/A");
@@ -83,7 +86,9 @@ function update_result(results) {
     	$("#speedtest-upload").html("N/A");
     	$("#speedtest-upload").html("N/A");
     	$("#speedtest-isp").html("N/A");
+    	$("#speedtest-server-id").html("N/A");
     	$("#speedtest-host").html("N/A");
+    	$("#speedtest-location").html("N/A");
     }
 }
 
